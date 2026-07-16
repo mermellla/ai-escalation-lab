@@ -24,7 +24,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { api } from "@/lib/api";
-import type { EvaluationResult, Investigation, SupportCase } from "@/lib/types";
+import type { Capabilities, EvaluationResult, Investigation, SupportCase } from "@/lib/types";
 
 const stages = [
   "Ticket intake",
@@ -43,10 +43,14 @@ function statusLabel(status: Investigation["status"]) {
 export function InvestigationConsole() {
   const [cases, setCases] = useState<SupportCase[]>([]);
   const [evaluations, setEvaluations] = useState<EvaluationResult[]>([]);
+  const [capabilities, setCapabilities] = useState<Capabilities | null>(null);
   const [selectedId, setSelectedId] = useState("case-001");
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [simulateFailure, setSimulateFailure] = useState(true);
+  const [executionMode, setExecutionMode] = useState<"deterministic" | "model">(
+    "deterministic",
+  );
   const [investigation, setInvestigation] = useState<Investigation | null>(null);
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
@@ -56,10 +60,11 @@ export function InvestigationConsole() {
   const [reason, setReason] = useState("Evidence and reproduction steps are complete.");
 
   useEffect(() => {
-    Promise.all([api.cases(), api.evaluations()])
-      .then(([caseData, evaluationData]) => {
+    Promise.all([api.cases(), api.evaluations(), api.capabilities()])
+      .then(([caseData, evaluationData, capabilityData]) => {
         setCases(caseData);
         setEvaluations(evaluationData);
+        setCapabilities(capabilityData);
       })
       .catch((caught: unknown) =>
         setError(caught instanceof Error ? caught.message : "The demo API is unavailable."),
@@ -85,7 +90,9 @@ export function InvestigationConsole() {
     setError(null);
     setNotice(null);
     try {
-      setInvestigation(await api.investigate(selectedCase.case_id, simulateFailure));
+      setInvestigation(
+        await api.investigate(selectedCase.case_id, simulateFailure, executionMode),
+      );
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The investigation could not start.");
     } finally {
@@ -118,6 +125,20 @@ export function InvestigationConsole() {
       setNotice("Recorded tool results replayed without live access.");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Replay failed.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  async function regenerate() {
+    if (!investigation) return;
+    setRunning(true);
+    setError(null);
+    try {
+      setInvestigation(await api.regenerate(investigation.investigation_id));
+      setNotice("A new model output was generated from the recorded evidence. Review it again.");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Model regeneration failed.");
     } finally {
       setRunning(false);
     }
@@ -236,6 +257,20 @@ export function InvestigationConsole() {
                   <p>Seeded evidence is visible before analysis. Conclusions must cite an item below or remain a hypothesis.</p>
                 </div>
                 <div className="run-controls">
+                  <label className="mode-control">
+                    <span>Run mode</span>
+                    <select
+                      value={executionMode}
+                      onChange={(event) =>
+                        setExecutionMode(event.target.value as "deterministic" | "model")
+                      }
+                    >
+                      <option value="deterministic">Deterministic</option>
+                      <option value="model" disabled={!capabilities?.live_model.enabled}>
+                        OpenAI model {capabilities?.live_model.enabled ? "" : "(private only)"}
+                      </option>
+                    </select>
+                  </label>
                   <label className="check-control">
                     <input
                       type="checkbox"
@@ -340,13 +375,36 @@ export function InvestigationConsole() {
                           <div><dt>Latency</dt><dd>{investigation.metrics.latency_ms.toFixed(1)} ms</dd></div>
                           <div><dt>Retries</dt><dd>{investigation.metrics.retries}</dd></div>
                           <div><dt>Circuit</dt><dd>{investigation.metrics.circuit_status}</dd></div>
-                          <div><dt>Tokens</dt><dd>{investigation.metrics.token_usage}</dd></div>
-                          <div><dt>Cost</dt><dd>${investigation.metrics.estimated_cost_usd.toFixed(4)}</dd></div>
+                           <div><dt>Tokens</dt><dd>{investigation.metrics.token_usage.total_tokens}</dd></div>
+                           <div><dt>Cost</dt><dd>${investigation.metrics.estimated_cost_usd.toFixed(6)}</dd></div>
                         </dl>
                         <div className="tool-event">
                           <span className={investigation.tool_runs[0].status === "retried" ? "event-warning" : "event-success"} />
                           <div><code>{investigation.tool_runs[0].tool_name}</code><p>{investigation.tool_runs[0].attempts} attempts · {investigation.tool_runs[0].detail}</p></div>
                         </div>
+                      </section>
+
+                      <section className="ops-section provenance-section">
+                        <div className="ops-heading"><h3>Run provenance</h3><GitBranch size={17} /></div>
+                        <dl className="metric-list">
+                          <div><dt>Execution</dt><dd>{investigation.provenance.execution_mode}</dd></div>
+                          <div><dt>Tool results</dt><dd>{investigation.provenance.tool_results}</dd></div>
+                          <div><dt>Evaluation</dt><dd>{investigation.provenance.evaluation}</dd></div>
+                          <div><dt>Model output</dt><dd>{investigation.provenance.model_output.replaceAll("_", " ")}</dd></div>
+                          <div><dt>Model</dt><dd title={investigation.model_run?.model}>{investigation.model_run ? `${investigation.model_run.provider}/${investigation.model_run.model}` : "not used"}</dd></div>
+                          <div><dt>Prompt</dt><dd>{investigation.model_run ? `${investigation.model_run.prompt_id}@${investigation.model_run.prompt_version}` : "not used"}</dd></div>
+                          {investigation.model_run && (
+                            <>
+                              <div><dt>Prompt hash</dt><dd>{investigation.model_run.prompt_sha256.slice(0, 12)}</dd></div>
+                              <div><dt>Input tokens</dt><dd>{investigation.model_run.usage.input_tokens}</dd></div>
+                              <div><dt>Cached input</dt><dd>{investigation.model_run.usage.cached_input_tokens}</dd></div>
+                              <div><dt>Output tokens</dt><dd>{investigation.model_run.usage.output_tokens}</dd></div>
+                              <div><dt>Reasoning tokens</dt><dd>{investigation.model_run.usage.reasoning_output_tokens}</dd></div>
+                              <div><dt>Pricing</dt><dd>{investigation.model_run.pricing_catalog_version}</dd></div>
+                            </>
+                          )}
+                        </dl>
+                        <p className="ops-note">Evaluation remains deterministic even when the investigation output is newly generated.</p>
                       </section>
 
                       <section className="ops-section approval-section">
@@ -370,11 +428,27 @@ export function InvestigationConsole() {
 
                       <section className="ops-section">
                         <h3>Escalation package</h3>
+                        <p className="ops-note">
+                          Decision: {investigation.escalation_decision.replaceAll("_", " ")}
+                        </p>
                         <p className="ops-note">{investigation.escalation.recommended_next_action}</p>
+                        <p className="ops-note">
+                          Evidence: {investigation.escalation.narrative_evidence.recommended_next_action.join(", ")}
+                        </p>
                         <div className="stacked-actions">
                           <a className="secondary-button" href={api.exportUrl(investigation.investigation_id, "md")} target="_blank"><FileDown size={16} />Markdown</a>
                           <a className="secondary-button" href={api.exportUrl(investigation.investigation_id, "json")} target="_blank"><FileDown size={16} />JSON</a>
                           <button className="secondary-button" onClick={replay} disabled={running}><RotateCcw size={16} />Replay recorded run</button>
+                          {investigation.model_run && (
+                            <button
+                              className="secondary-button"
+                              onClick={regenerate}
+                              disabled={running || !capabilities?.live_model.enabled}
+                              title={capabilities?.live_model.enabled ? "Generate a new model output" : "Available only in a protected model-enabled deployment"}
+                            >
+                              <RefreshCcw size={16} />Regenerate model output
+                            </button>
+                          )}
                           <button className="secondary-button" onClick={dryRunPublish} disabled={running || investigation.status !== "approved"}><ShieldCheck size={16} />Dry-run publish</button>
                         </div>
                         <p className="safety-note"><ShieldCheck size={14} />External mutation is disabled.</p>

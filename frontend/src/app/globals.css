@@ -97,6 +97,8 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 .case-header h2 { margin: 0; max-width: 24ch; font-size: 28px; line-height: 1.18; letter-spacing: -.026em; text-wrap: balance; }
 .case-header p { max-width: 70ch; margin: 10px 0 0; color: var(--muted); }
 .run-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.mode-control { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.mode-control select { min-height: 34px; border: 1px solid var(--rule-strong); border-radius: 7px; padding: 0 30px 0 9px; background: var(--surface); color: var(--ink); }
 .check-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; cursor: pointer; }
 .check-control input { width: 17px; height: 17px; accent-color: var(--accent); }
 .primary-button, .secondary-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 0 14px; font-weight: 650; text-decoration: none; cursor: pointer; }
@@ -161,6 +163,7 @@ code { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 .metric-list div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .metric-list dt { color: var(--muted); }
 .metric-list dd { margin: 0; max-width: 170px; overflow: hidden; text-overflow: ellipsis; font: 12px var(--font-geist-mono); }
+.provenance-section .metric-list dd { text-transform: lowercase; }
 .tool-event { display: grid; grid-template-columns: 8px 1fr; gap: 9px; margin-top: 14px; }
 .tool-event > span { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; }
 .event-warning { background: var(--warning); }

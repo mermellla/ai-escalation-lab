@@ -9,19 +9,56 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
       - name: Install companion library
-        run: python -m pip install -e "vendor/agents-support-ops[dev]"
+        run: python -m pip install "agents-support-ops>=0.2,<0.3"
       - run: python -m pip install -e "backend[dev]"
-      - run: ruff check backend/src backend/tests evals/run_evals.py
+      - run: ruff check backend/src backend/tests evals/*.py
       - run: mypy backend/src
       - run: pytest backend/tests
-      - run: python evals/run_evals.py --all
+      - name: Run deterministic evaluation
+        run: |
+          mkdir -p output
+          python evals/run_evals.py --all --output output/evaluation-report.json
+          cd output
+          sha256sum evaluation-report.json > evaluation-report.json.sha256
+          sha256sum --check evaluation-report.json.sha256
+      - id: evaluation-artifact
+        name: Upload raw evaluation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report-${{ github.sha }}
+          path: output/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Add evaluation evidence to job summary
+        run: |
+          echo "## Deterministic evaluation" >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json; r=json.load(open('output/evaluation-report.json')); print(f\"| Metric | Baseline | Current |\\n| --- | ---: | ---: |\\n| Score | {r['baseline_score']:.1%} | {r['average_score']:.1%} |\\n| Improvement | - | +{r['improvement_points']:.1f} points |\\n| Cases | {len(r['baseline_results'])} | {len(r['results'])} |\")" >> "$GITHUB_STEP_SUMMARY"
+          echo "Raw per-case report: [download artifact](${{ steps.evaluation-artifact.outputs.artifact-url }})" >> "$GITHUB_STEP_SUMMARY"
+  evaluation-artifact-verification:
+    needs: backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download evaluation evidence into a clean directory
+        uses: actions/download-artifact@v4
+        with:
+          name: evaluation-report-${{ github.sha }}
+          path: downloaded-evaluation-evidence
+      - name: Verify downloaded evaluation evidence
+        run: >-
+          python evals/validate_evaluation_artifact.py
+          --report downloaded-evaluation-evidence/evaluation-report.json
+          --checksum downloaded-evaluation-evidence/evaluation-report.json.sha256
+          --corpus evals/cases.json
+          --expected-cases 30
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -29,8 +66,6 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
