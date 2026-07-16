@@ -52,7 +52,7 @@ Open `http://localhost:3000`.
 
 ## Deploy a read-only preview
 
-Public preview: [ai-escalation-oorw85ukf-mermelllas-projects.vercel.app](https://ai-escalation-oorw85ukf-mermelllas-projects.vercel.app)
+Public demo: [ai-escalation-lab.vercel.app](https://ai-escalation-lab.vercel.app)
 
 The repository includes a Vercel Services configuration that routes `/api/*` and `/health`
 to FastAPI and all other paths to Next.js under one origin. Preview deployments use the
