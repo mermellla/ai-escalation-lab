@@ -50,6 +50,19 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## Deploy a read-only preview
+
+Public preview: [ai-escalation-oorw85ukf-mermelllas-projects.vercel.app](https://ai-escalation-oorw85ukf-mermelllas-projects.vercel.app)
+
+The repository includes a Vercel Services configuration that routes `/api/*` and `/health`
+to FastAPI and all other paths to Next.js under one origin. Preview deployments use the
+same seeded corpus and dry-run publisher as local development; no external mutation tool
+is configured.
+
+```powershell
+npx vercel@latest deploy -y
+```
+
 ## Evaluation result
 
 The simple ticket-summary baseline scores **48.8%**. The evidence engine scores **83.3%**, a **34.5-point improvement**, across all 30 cases. The gate penalizes unsupported claims more heavily than incomplete evidence citation.
