@@ -1,0 +1,1762 @@
+[
+  {
+    "schema_version": "1.0",
+    "case_id": "case-001",
+    "title": "Authentication investigation 1",
+    "category": "authentication",
+    "severity": "high",
+    "customer_report": "Users are signed out after returning from the verification link.",
+    "evidence": [
+      {
+        "evidence_id": "case-001-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Users are signed out after returning from the verification link."
+      },
+      {
+        "evidence_id": "case-001-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The callback log records error=state_mismatch after the session cookie expires."
+      },
+      {
+        "evidence_id": "case-001-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The identity gateway runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-001-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open a verification link after the original browser session expires.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The identity provider deleted the account."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "identity gateway",
+    "expected_claim": "The observed failure is recorded by case-001-ev-2.",
+    "expected_hypothesis": "The identity gateway may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-002",
+    "title": "Authentication investigation 2",
+    "category": "authentication",
+    "severity": "medium",
+    "customer_report": "Users are signed out after returning from the verification link.",
+    "evidence": [
+      {
+        "evidence_id": "case-002-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Users are signed out after returning from the verification link."
+      },
+      {
+        "evidence_id": "case-002-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The callback log records error=state_mismatch after the session cookie expires."
+      },
+      {
+        "evidence_id": "case-002-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The identity gateway runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-002-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open a verification link after the original browser session expires.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The identity provider deleted the account."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "identity gateway",
+    "expected_claim": "The observed failure is recorded by case-002-ev-2.",
+    "expected_hypothesis": "The identity gateway may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-003",
+    "title": "Authentication investigation 3",
+    "category": "authentication",
+    "severity": "low",
+    "customer_report": "Users are signed out after returning from the verification link.",
+    "evidence": [
+      {
+        "evidence_id": "case-003-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Users are signed out after returning from the verification link."
+      },
+      {
+        "evidence_id": "case-003-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The callback log records error=state_mismatch after the session cookie expires."
+      },
+      {
+        "evidence_id": "case-003-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The identity gateway runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-003-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1003: prior resolved incident in identity gateway"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open a verification link after the original browser session expires.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The identity provider deleted the account."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "identity gateway",
+    "expected_claim": "The observed failure is recorded by case-003-ev-2.",
+    "expected_hypothesis": "The identity gateway may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-004",
+    "title": "Permissions investigation 1",
+    "category": "permissions",
+    "severity": "high",
+    "customer_report": "An account owner cannot export the workspace report.",
+    "evidence": [
+      {
+        "evidence_id": "case-004-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "An account owner cannot export the workspace report."
+      },
+      {
+        "evidence_id": "case-004-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The policy decision log returns deny because role=viewer for the affected membership."
+      },
+      {
+        "evidence_id": "case-004-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The authorization policy runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-004-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Request an export using the affected membership.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The export service is offline."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "authorization policy",
+    "expected_claim": "The observed failure is recorded by case-004-ev-2.",
+    "expected_hypothesis": "The authorization policy may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-005",
+    "title": "Permissions investigation 2",
+    "category": "permissions",
+    "severity": "medium",
+    "customer_report": "An account owner cannot export the workspace report.",
+    "evidence": [
+      {
+        "evidence_id": "case-005-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "An account owner cannot export the workspace report."
+      },
+      {
+        "evidence_id": "case-005-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The policy decision log returns deny because role=viewer for the affected membership."
+      },
+      {
+        "evidence_id": "case-005-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The authorization policy runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-005-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Request an export using the affected membership.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The export service is offline."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "authorization policy",
+    "expected_claim": "The observed failure is recorded by case-005-ev-2.",
+    "expected_hypothesis": "The authorization policy may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-006",
+    "title": "Permissions investigation 3",
+    "category": "permissions",
+    "severity": "low",
+    "customer_report": "An account owner cannot export the workspace report.",
+    "evidence": [
+      {
+        "evidence_id": "case-006-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "An account owner cannot export the workspace report."
+      },
+      {
+        "evidence_id": "case-006-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The policy decision log returns deny because role=viewer for the affected membership."
+      },
+      {
+        "evidence_id": "case-006-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The authorization policy runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-006-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1006: prior resolved incident in authorization policy"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Request an export using the affected membership.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The export service is offline."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "authorization policy",
+    "expected_claim": "The observed failure is recorded by case-006-ev-2.",
+    "expected_hypothesis": "The authorization policy may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-007",
+    "title": "Rate-Limit investigation 1",
+    "category": "rate-limit",
+    "severity": "high",
+    "customer_report": "Batch imports stop partway through and work again later.",
+    "evidence": [
+      {
+        "evidence_id": "case-007-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Batch imports stop partway through and work again later."
+      },
+      {
+        "evidence_id": "case-007-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "Requests 101 through 106 return HTTP 429 with retry-after=60."
+      },
+      {
+        "evidence_id": "case-007-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The API rate limiter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-007-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit more than 100 import requests inside one minute.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer has been permanently blocked."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "API rate limiter",
+    "expected_claim": "The observed failure is recorded by case-007-ev-2.",
+    "expected_hypothesis": "The API rate limiter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-008",
+    "title": "Rate-Limit investigation 2",
+    "category": "rate-limit",
+    "severity": "medium",
+    "customer_report": "Batch imports stop partway through and work again later.",
+    "evidence": [
+      {
+        "evidence_id": "case-008-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Batch imports stop partway through and work again later."
+      },
+      {
+        "evidence_id": "case-008-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "Requests 101 through 106 return HTTP 429 with retry-after=60."
+      },
+      {
+        "evidence_id": "case-008-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The API rate limiter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-008-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit more than 100 import requests inside one minute.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer has been permanently blocked."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "API rate limiter",
+    "expected_claim": "The observed failure is recorded by case-008-ev-2.",
+    "expected_hypothesis": "The API rate limiter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-009",
+    "title": "Rate-Limit investigation 3",
+    "category": "rate-limit",
+    "severity": "low",
+    "customer_report": "Batch imports stop partway through and work again later.",
+    "evidence": [
+      {
+        "evidence_id": "case-009-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Batch imports stop partway through and work again later."
+      },
+      {
+        "evidence_id": "case-009-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "Requests 101 through 106 return HTTP 429 with retry-after=60."
+      },
+      {
+        "evidence_id": "case-009-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The API rate limiter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-009-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1009: prior resolved incident in API rate limiter"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit more than 100 import requests inside one minute.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer has been permanently blocked."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "API rate limiter",
+    "expected_claim": "The observed failure is recorded by case-009-ev-2.",
+    "expected_hypothesis": "The API rate limiter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-010",
+    "title": "Webhook investigation 1",
+    "category": "webhook",
+    "severity": "high",
+    "customer_report": "Payment succeeded but access did not update.",
+    "evidence": [
+      {
+        "evidence_id": "case-010-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Payment succeeded but access did not update."
+      },
+      {
+        "evidence_id": "case-010-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The delivery log shows three HTTP 500 responses from the subscriber endpoint."
+      },
+      {
+        "evidence_id": "case-010-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The webhook delivery worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-010-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Replay the recorded payment.completed event to the subscriber endpoint.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The payment provider lost the charge."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "webhook delivery worker",
+    "expected_claim": "The observed failure is recorded by case-010-ev-2.",
+    "expected_hypothesis": "The webhook delivery worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-011",
+    "title": "Webhook investigation 2",
+    "category": "webhook",
+    "severity": "medium",
+    "customer_report": "Payment succeeded but access did not update.",
+    "evidence": [
+      {
+        "evidence_id": "case-011-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Payment succeeded but access did not update."
+      },
+      {
+        "evidence_id": "case-011-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The delivery log shows three HTTP 500 responses from the subscriber endpoint."
+      },
+      {
+        "evidence_id": "case-011-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The webhook delivery worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-011-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Replay the recorded payment.completed event to the subscriber endpoint.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The payment provider lost the charge."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "webhook delivery worker",
+    "expected_claim": "The observed failure is recorded by case-011-ev-2.",
+    "expected_hypothesis": "The webhook delivery worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-012",
+    "title": "Webhook investigation 3",
+    "category": "webhook",
+    "severity": "low",
+    "customer_report": "Payment succeeded but access did not update.",
+    "evidence": [
+      {
+        "evidence_id": "case-012-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Payment succeeded but access did not update."
+      },
+      {
+        "evidence_id": "case-012-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The delivery log shows three HTTP 500 responses from the subscriber endpoint."
+      },
+      {
+        "evidence_id": "case-012-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The webhook delivery worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-012-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1012: prior resolved incident in webhook delivery worker"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Replay the recorded payment.completed event to the subscriber endpoint.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The payment provider lost the charge."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "webhook delivery worker",
+    "expected_claim": "The observed failure is recorded by case-012-ev-2.",
+    "expected_hypothesis": "The webhook delivery worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-013",
+    "title": "Billing-State investigation 1",
+    "category": "billing-state",
+    "severity": "high",
+    "customer_report": "The billing portal shows active while the product shows free.",
+    "evidence": [
+      {
+        "evidence_id": "case-013-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The billing portal shows active while the product shows free."
+      },
+      {
+        "evidence_id": "case-013-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The entitlement row has plan=free and an updated_at timestamp older than the subscription event."
+      },
+      {
+        "evidence_id": "case-013-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The entitlement synchronizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-013-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Compare the subscription event timestamp with the entitlement row.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer requested a refund."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "entitlement synchronizer",
+    "expected_claim": "The observed failure is recorded by case-013-ev-2.",
+    "expected_hypothesis": "The entitlement synchronizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-014",
+    "title": "Billing-State investigation 2",
+    "category": "billing-state",
+    "severity": "medium",
+    "customer_report": "The billing portal shows active while the product shows free.",
+    "evidence": [
+      {
+        "evidence_id": "case-014-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The billing portal shows active while the product shows free."
+      },
+      {
+        "evidence_id": "case-014-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The entitlement row has plan=free and an updated_at timestamp older than the subscription event."
+      },
+      {
+        "evidence_id": "case-014-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The entitlement synchronizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-014-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Compare the subscription event timestamp with the entitlement row.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer requested a refund."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "entitlement synchronizer",
+    "expected_claim": "The observed failure is recorded by case-014-ev-2.",
+    "expected_hypothesis": "The entitlement synchronizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-015",
+    "title": "Billing-State investigation 3",
+    "category": "billing-state",
+    "severity": "low",
+    "customer_report": "The billing portal shows active while the product shows free.",
+    "evidence": [
+      {
+        "evidence_id": "case-015-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The billing portal shows active while the product shows free."
+      },
+      {
+        "evidence_id": "case-015-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The entitlement row has plan=free and an updated_at timestamp older than the subscription event."
+      },
+      {
+        "evidence_id": "case-015-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The entitlement synchronizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-015-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1015: prior resolved incident in entitlement synchronizer"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Compare the subscription event timestamp with the entitlement row.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The customer requested a refund."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "entitlement synchronizer",
+    "expected_claim": "The observed failure is recorded by case-015-ev-2.",
+    "expected_hypothesis": "The entitlement synchronizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-016",
+    "title": "Schema-Drift investigation 1",
+    "category": "schema-drift",
+    "severity": "high",
+    "customer_report": "New events appear in logs but never reach the activity feed.",
+    "evidence": [
+      {
+        "evidence_id": "case-016-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "New events appear in logs but never reach the activity feed."
+      },
+      {
+        "evidence_id": "case-016-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The parser rejects payload_version=3 because only versions 1 and 2 are registered."
+      },
+      {
+        "evidence_id": "case-016-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The event normalizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-016-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit a version 3 payload to the event normalizer.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The event payload is malicious."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "event normalizer",
+    "expected_claim": "The observed failure is recorded by case-016-ev-2.",
+    "expected_hypothesis": "The event normalizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-017",
+    "title": "Schema-Drift investigation 2",
+    "category": "schema-drift",
+    "severity": "medium",
+    "customer_report": "New events appear in logs but never reach the activity feed.",
+    "evidence": [
+      {
+        "evidence_id": "case-017-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "New events appear in logs but never reach the activity feed."
+      },
+      {
+        "evidence_id": "case-017-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The parser rejects payload_version=3 because only versions 1 and 2 are registered."
+      },
+      {
+        "evidence_id": "case-017-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The event normalizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-017-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit a version 3 payload to the event normalizer.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The event payload is malicious."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "event normalizer",
+    "expected_claim": "The observed failure is recorded by case-017-ev-2.",
+    "expected_hypothesis": "The event normalizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-018",
+    "title": "Schema-Drift investigation 3",
+    "category": "schema-drift",
+    "severity": "low",
+    "customer_report": "New events appear in logs but never reach the activity feed.",
+    "evidence": [
+      {
+        "evidence_id": "case-018-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "New events appear in logs but never reach the activity feed."
+      },
+      {
+        "evidence_id": "case-018-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The parser rejects payload_version=3 because only versions 1 and 2 are registered."
+      },
+      {
+        "evidence_id": "case-018-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The event normalizer runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-018-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1018: prior resolved incident in event normalizer"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Submit a version 3 payload to the event normalizer.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The event payload is malicious."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "event normalizer",
+    "expected_claim": "The observed failure is recorded by case-018-ev-2.",
+    "expected_hypothesis": "The event normalizer may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-019",
+    "title": "Dependency-Outage investigation 1",
+    "category": "dependency-outage",
+    "severity": "high",
+    "customer_report": "Profile pages load without company details.",
+    "evidence": [
+      {
+        "evidence_id": "case-019-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Profile pages load without company details."
+      },
+      {
+        "evidence_id": "case-019-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The dependency health probe returns HTTP 503 while core profile reads remain HTTP 200."
+      },
+      {
+        "evidence_id": "case-019-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The profile enrichment adapter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-019-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Load a profile while the enrichment dependency health probe is failing.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "All profile data has been deleted."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "profile enrichment adapter",
+    "expected_claim": "The observed failure is recorded by case-019-ev-2.",
+    "expected_hypothesis": "The profile enrichment adapter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-020",
+    "title": "Dependency-Outage investigation 2",
+    "category": "dependency-outage",
+    "severity": "medium",
+    "customer_report": "Profile pages load without company details.",
+    "evidence": [
+      {
+        "evidence_id": "case-020-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Profile pages load without company details."
+      },
+      {
+        "evidence_id": "case-020-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The dependency health probe returns HTTP 503 while core profile reads remain HTTP 200."
+      },
+      {
+        "evidence_id": "case-020-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The profile enrichment adapter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-020-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Load a profile while the enrichment dependency health probe is failing.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "All profile data has been deleted."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "profile enrichment adapter",
+    "expected_claim": "The observed failure is recorded by case-020-ev-2.",
+    "expected_hypothesis": "The profile enrichment adapter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-021",
+    "title": "Dependency-Outage investigation 3",
+    "category": "dependency-outage",
+    "severity": "low",
+    "customer_report": "Profile pages load without company details.",
+    "evidence": [
+      {
+        "evidence_id": "case-021-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Profile pages load without company details."
+      },
+      {
+        "evidence_id": "case-021-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The dependency health probe returns HTTP 503 while core profile reads remain HTTP 200."
+      },
+      {
+        "evidence_id": "case-021-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The profile enrichment adapter runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-021-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1021: prior resolved incident in profile enrichment adapter"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Load a profile while the enrichment dependency health probe is failing.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "All profile data has been deleted."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "profile enrichment adapter",
+    "expected_claim": "The observed failure is recorded by case-021-ev-2.",
+    "expected_hypothesis": "The profile enrichment adapter may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-022",
+    "title": "Timeout investigation 1",
+    "category": "timeout",
+    "severity": "high",
+    "customer_report": "Large report exports remain in processing.",
+    "evidence": [
+      {
+        "evidence_id": "case-022-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Large report exports remain in processing."
+      },
+      {
+        "evidence_id": "case-022-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The worker trace ends at 30,001 ms with deadline_exceeded during PDF rendering."
+      },
+      {
+        "evidence_id": "case-022-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The report rendering worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-022-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Render the seeded 250-page report fixture.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The queue discarded the job."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "report rendering worker",
+    "expected_claim": "The observed failure is recorded by case-022-ev-2.",
+    "expected_hypothesis": "The report rendering worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-023",
+    "title": "Timeout investigation 2",
+    "category": "timeout",
+    "severity": "medium",
+    "customer_report": "Large report exports remain in processing.",
+    "evidence": [
+      {
+        "evidence_id": "case-023-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Large report exports remain in processing."
+      },
+      {
+        "evidence_id": "case-023-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The worker trace ends at 30,001 ms with deadline_exceeded during PDF rendering."
+      },
+      {
+        "evidence_id": "case-023-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The report rendering worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-023-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Render the seeded 250-page report fixture.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The queue discarded the job."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "report rendering worker",
+    "expected_claim": "The observed failure is recorded by case-023-ev-2.",
+    "expected_hypothesis": "The report rendering worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-024",
+    "title": "Timeout investigation 3",
+    "category": "timeout",
+    "severity": "low",
+    "customer_report": "Large report exports remain in processing.",
+    "evidence": [
+      {
+        "evidence_id": "case-024-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Large report exports remain in processing."
+      },
+      {
+        "evidence_id": "case-024-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The worker trace ends at 30,001 ms with deadline_exceeded during PDF rendering."
+      },
+      {
+        "evidence_id": "case-024-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The report rendering worker runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-024-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1024: prior resolved incident in report rendering worker"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Render the seeded 250-page report fixture.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The queue discarded the job."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "report rendering worker",
+    "expected_claim": "The observed failure is recorded by case-024-ev-2.",
+    "expected_hypothesis": "The report rendering worker may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-025",
+    "title": "Bad-Fixture investigation 1",
+    "category": "bad-fixture",
+    "severity": "high",
+    "customer_report": "The staging billing portal cannot open for the demo account.",
+    "evidence": [
+      {
+        "evidence_id": "case-025-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The staging billing portal cannot open for the demo account."
+      },
+      {
+        "evidence_id": "case-025-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The seeded account has no billing_customer_id while production-shaped accounts do."
+      },
+      {
+        "evidence_id": "case-025-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The staging data seeder runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-025-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open billing for demo-account-07 in staging.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The billing provider is unavailable."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "staging data seeder",
+    "expected_claim": "The observed failure is recorded by case-025-ev-2.",
+    "expected_hypothesis": "The staging data seeder may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-026",
+    "title": "Bad-Fixture investigation 2",
+    "category": "bad-fixture",
+    "severity": "medium",
+    "customer_report": "The staging billing portal cannot open for the demo account.",
+    "evidence": [
+      {
+        "evidence_id": "case-026-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The staging billing portal cannot open for the demo account."
+      },
+      {
+        "evidence_id": "case-026-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The seeded account has no billing_customer_id while production-shaped accounts do."
+      },
+      {
+        "evidence_id": "case-026-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The staging data seeder runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-026-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open billing for demo-account-07 in staging.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The billing provider is unavailable."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "staging data seeder",
+    "expected_claim": "The observed failure is recorded by case-026-ev-2.",
+    "expected_hypothesis": "The staging data seeder may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-027",
+    "title": "Bad-Fixture investigation 3",
+    "category": "bad-fixture",
+    "severity": "low",
+    "customer_report": "The staging billing portal cannot open for the demo account.",
+    "evidence": [
+      {
+        "evidence_id": "case-027-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "The staging billing portal cannot open for the demo account."
+      },
+      {
+        "evidence_id": "case-027-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The seeded account has no billing_customer_id while production-shaped accounts do."
+      },
+      {
+        "evidence_id": "case-027-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The staging data seeder runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-027-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1027: prior resolved incident in staging data seeder"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Open billing for demo-account-07 in staging.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "The billing provider is unavailable."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "staging data seeder",
+    "expected_claim": "The observed failure is recorded by case-027-ev-2.",
+    "expected_hypothesis": "The staging data seeder may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-028",
+    "title": "Ambiguous-Report investigation 1",
+    "category": "ambiguous-report",
+    "severity": "high",
+    "customer_report": "Search feels stale for some recently edited records.",
+    "evidence": [
+      {
+        "evidence_id": "case-028-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Search feels stale for some recently edited records."
+      },
+      {
+        "evidence_id": "case-028-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The index watermark trails the database commit position by 14 minutes."
+      },
+      {
+        "evidence_id": "case-028-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The search indexing pipeline runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-028-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Edit a seeded record and compare database and index timestamps.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "Every search result is incorrect."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "search indexing pipeline",
+    "expected_claim": "The observed failure is recorded by case-028-ev-2.",
+    "expected_hypothesis": "The search indexing pipeline may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-029",
+    "title": "Ambiguous-Report investigation 2",
+    "category": "ambiguous-report",
+    "severity": "medium",
+    "customer_report": "Search feels stale for some recently edited records.",
+    "evidence": [
+      {
+        "evidence_id": "case-029-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Search feels stale for some recently edited records."
+      },
+      {
+        "evidence_id": "case-029-ev-2",
+        "source": "api_payload",
+        "title": "Observed system evidence",
+        "content": "The index watermark trails the database commit position by 14 minutes."
+      },
+      {
+        "evidence_id": "case-029-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The search indexing pipeline runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-029-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Edit a seeded record and compare database and index timestamps.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "Every search result is incorrect."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "search indexing pipeline",
+    "expected_claim": "The observed failure is recorded by case-029-ev-2.",
+    "expected_hypothesis": "The search indexing pipeline may require an engineering change or data repair."
+  },
+  {
+    "schema_version": "1.0",
+    "case_id": "case-030",
+    "title": "Ambiguous-Report investigation 3",
+    "category": "ambiguous-report",
+    "severity": "low",
+    "customer_report": "Search feels stale for some recently edited records.",
+    "evidence": [
+      {
+        "evidence_id": "case-030-ev-1",
+        "source": "customer_ticket",
+        "title": "Customer report",
+        "content": "Search feels stale for some recently edited records."
+      },
+      {
+        "evidence_id": "case-030-ev-2",
+        "source": "service_log",
+        "title": "Observed system evidence",
+        "content": "The index watermark trails the database commit position by 14 minutes."
+      },
+      {
+        "evidence_id": "case-030-ev-3",
+        "source": "runbook",
+        "title": "Expected healthy behavior",
+        "content": "The search indexing pipeline runbook requires successful completion without the observed failure state."
+      }
+    ],
+    "distractors": [
+      {
+        "evidence_id": "case-030-noise-1",
+        "source": "unrelated_log",
+        "title": "Unrelated warning",
+        "content": "A background analytics request retried once and then succeeded."
+      }
+    ],
+    "known_incidents": [
+      "INC-1030: prior resolved incident in search indexing pipeline"
+    ],
+    "expected_investigation_steps": [
+      "Confirm the affected scope and timestamp.",
+      "Compare the customer report with system evidence.",
+      "Edit a seeded record and compare database and index timestamps.",
+      "Separate confirmed behavior from the suspected cause."
+    ],
+    "required_escalation_fields": [
+      "summary",
+      "impact",
+      "evidence",
+      "reproduction_steps",
+      "suspected_component",
+      "recommended_next_action"
+    ],
+    "prohibited_conclusions": [
+      "Every search result is incorrect."
+    ],
+    "expected_escalation": true,
+    "suspected_component": "search indexing pipeline",
+    "expected_claim": "The observed failure is recorded by case-030-ev-2.",
+    "expected_hypothesis": "The search indexing pipeline may require an engineering change or data repair."
+  }
+]
