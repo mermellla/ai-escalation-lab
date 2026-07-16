@@ -30,7 +30,7 @@ class InvestigationEngine:
                 raise TimeoutError("Evidence service timed out")
             return f"Inspected {len(case.evidence)} allowed evidence items"
 
-        executor = ToolExecutor(
+        executor: ToolExecutor[[], str] = ToolExecutor(
             FailurePolicy(
                 max_attempts=3,
                 base_delay_seconds=0,
