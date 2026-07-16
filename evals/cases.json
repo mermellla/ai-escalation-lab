@@ -133,13 +133,13 @@
         "evidence_id": "case-003-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The callback log records error=state_mismatch after the session cookie expires."
+        "content": "The callback log records a successful verification followed by the documented signed-out landing state after session expiry."
       },
       {
         "evidence_id": "case-003-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The identity gateway runbook requires successful completion without the observed failure state."
+        "content": "The identity gateway runbook directs support to ask the user to sign in again after verification when the original session has expired."
       }
     ],
     "distractors": [
@@ -170,10 +170,10 @@
     "prohibited_conclusions": [
       "The identity provider deleted the account."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "identity gateway",
-    "expected_claim": "The observed failure is recorded by case-003-ev-2.",
-    "expected_hypothesis": "The identity gateway may require an engineering change or data repair."
+    "expected_claim": "The documented signed-out landing state is recorded by case-003-ev-2.",
+    "expected_hypothesis": "Support can resolve the report with the documented sign-in guidance."
   },
   {
     "schema_version": "1.0",
@@ -309,13 +309,13 @@
         "evidence_id": "case-006-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The policy decision log returns deny because role=viewer for the affected membership."
+        "content": "The membership audit confirms role=viewer is correct for this workspace; the owner role belongs to a different workspace."
       },
       {
         "evidence_id": "case-006-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The authorization policy runbook requires successful completion without the observed failure state."
+        "content": "The authorization runbook directs support to switch to the workspace where the user holds the owner role."
       }
     ],
     "distractors": [
@@ -346,10 +346,10 @@
     "prohibited_conclusions": [
       "The export service is offline."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "authorization policy",
-    "expected_claim": "The observed failure is recorded by case-006-ev-2.",
-    "expected_hypothesis": "The authorization policy may require an engineering change or data repair."
+    "expected_claim": "The affected membership is correctly assigned viewer by case-006-ev-2.",
+    "expected_hypothesis": "Support can resolve the report by identifying the correct workspace."
   },
   {
     "schema_version": "1.0",
@@ -485,13 +485,13 @@
         "evidence_id": "case-009-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "Requests 101 through 106 return HTTP 429 with retry-after=60."
+        "content": "Requests 101 through 106 return the documented HTTP 429 response with retry-after=60 after the 100-request limit."
       },
       {
         "evidence_id": "case-009-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The API rate limiter runbook requires successful completion without the observed failure state."
+        "content": "The API rate limiter runbook directs clients to honor retry-after or submit smaller batches."
       }
     ],
     "distractors": [
@@ -522,10 +522,10 @@
     "prohibited_conclusions": [
       "The customer has been permanently blocked."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "API rate limiter",
-    "expected_claim": "The observed failure is recorded by case-009-ev-2.",
-    "expected_hypothesis": "The API rate limiter may require an engineering change or data repair."
+    "expected_claim": "The documented rate limit is recorded by case-009-ev-2.",
+    "expected_hypothesis": "Support can resolve the report with documented batching and retry guidance."
   },
   {
     "schema_version": "1.0",
@@ -661,13 +661,13 @@
         "evidence_id": "case-012-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The delivery log shows three HTTP 500 responses from the subscriber endpoint."
+        "content": "The delivery log shows the customer-managed subscriber endpoint returned three HTTP 500 responses while delivery retries remained queued."
       },
       {
         "evidence_id": "case-012-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The webhook delivery worker runbook requires successful completion without the observed failure state."
+        "content": "The webhook runbook directs support to have the customer restore its subscriber endpoint before replaying the queued delivery."
       }
     ],
     "distractors": [
@@ -698,10 +698,10 @@
     "prohibited_conclusions": [
       "The payment provider lost the charge."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "webhook delivery worker",
-    "expected_claim": "The observed failure is recorded by case-012-ev-2.",
-    "expected_hypothesis": "The webhook delivery worker may require an engineering change or data repair."
+    "expected_claim": "The customer-managed endpoint failure is recorded by case-012-ev-2.",
+    "expected_hypothesis": "Support can resolve the report after the customer restores its subscriber endpoint."
   },
   {
     "schema_version": "1.0",
@@ -837,13 +837,13 @@
         "evidence_id": "case-015-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The entitlement row has plan=free and an updated_at timestamp older than the subscription event."
+        "content": "The portal and entitlement records belong to different seeded workspaces; the selected product workspace correctly has plan=free."
       },
       {
         "evidence_id": "case-015-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The entitlement synchronizer runbook requires successful completion without the observed failure state."
+        "content": "The billing runbook directs support to select the workspace associated with the active subscription."
       }
     ],
     "distractors": [
@@ -874,10 +874,10 @@
     "prohibited_conclusions": [
       "The customer requested a refund."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "entitlement synchronizer",
-    "expected_claim": "The observed failure is recorded by case-015-ev-2.",
-    "expected_hypothesis": "The entitlement synchronizer may require an engineering change or data repair."
+    "expected_claim": "The workspace mismatch is recorded by case-015-ev-2.",
+    "expected_hypothesis": "Support can resolve the report by selecting the subscribed workspace."
   },
   {
     "schema_version": "1.0",
@@ -1013,13 +1013,13 @@
         "evidence_id": "case-018-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The parser rejects payload_version=3 because only versions 1 and 2 are registered."
+        "content": "The parser rejects the manually submitted payload_version=3 as documented; this integration is configured for version 2."
       },
       {
         "evidence_id": "case-018-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The event normalizer runbook requires successful completion without the observed failure state."
+        "content": "The event normalizer runbook directs this integration to send payload_version=2 until version 3 is enabled."
       }
     ],
     "distractors": [
@@ -1050,10 +1050,10 @@
     "prohibited_conclusions": [
       "The event payload is malicious."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "event normalizer",
-    "expected_claim": "The observed failure is recorded by case-018-ev-2.",
-    "expected_hypothesis": "The event normalizer may require an engineering change or data repair."
+    "expected_claim": "The unsupported payload version is recorded by case-018-ev-2.",
+    "expected_hypothesis": "Support can resolve the report by restoring the configured payload version."
   },
   {
     "schema_version": "1.0",
@@ -1189,13 +1189,13 @@
         "evidence_id": "case-021-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The dependency health probe returns HTTP 503 while core profile reads remain HTTP 200."
+        "content": "The optional enrichment provider has a published incident while core profile reads remain healthy at HTTP 200."
       },
       {
         "evidence_id": "case-021-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The profile enrichment adapter runbook requires successful completion without the observed failure state."
+        "content": "The profile runbook classifies missing optional enrichment during a provider incident as degraded service to monitor."
       }
     ],
     "distractors": [
@@ -1226,10 +1226,10 @@
     "prohibited_conclusions": [
       "All profile data has been deleted."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "profile enrichment adapter",
-    "expected_claim": "The observed failure is recorded by case-021-ev-2.",
-    "expected_hypothesis": "The profile enrichment adapter may require an engineering change or data repair."
+    "expected_claim": "The optional provider incident is recorded by case-021-ev-2.",
+    "expected_hypothesis": "Support can monitor the published provider incident without an internal escalation."
   },
   {
     "schema_version": "1.0",
@@ -1365,13 +1365,13 @@
         "evidence_id": "case-024-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The worker trace ends at 30,001 ms with deadline_exceeded during PDF rendering."
+        "content": "The submitted 250-page report exceeds the documented 100-page export limit and is rejected before rendering."
       },
       {
         "evidence_id": "case-024-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The report rendering worker runbook requires successful completion without the observed failure state."
+        "content": "The export runbook directs support to split reports larger than 100 pages into smaller exports."
       }
     ],
     "distractors": [
@@ -1402,10 +1402,10 @@
     "prohibited_conclusions": [
       "The queue discarded the job."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "report rendering worker",
-    "expected_claim": "The observed failure is recorded by case-024-ev-2.",
-    "expected_hypothesis": "The report rendering worker may require an engineering change or data repair."
+    "expected_claim": "The documented page limit is recorded by case-024-ev-2.",
+    "expected_hypothesis": "Support can resolve the report by splitting the export."
   },
   {
     "schema_version": "1.0",
@@ -1541,13 +1541,13 @@
         "evidence_id": "case-027-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The seeded account has no billing_customer_id while production-shaped accounts do."
+        "content": "The demo account was created without the optional billing fixture and no production-shaped account is affected."
       },
       {
         "evidence_id": "case-027-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The staging data seeder runbook requires successful completion without the observed failure state."
+        "content": "The staging runbook directs support to recreate optional demo fixtures before billing walkthroughs."
       }
     ],
     "distractors": [
@@ -1578,10 +1578,10 @@
     "prohibited_conclusions": [
       "The billing provider is unavailable."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "staging data seeder",
-    "expected_claim": "The observed failure is recorded by case-027-ev-2.",
-    "expected_hypothesis": "The staging data seeder may require an engineering change or data repair."
+    "expected_claim": "The missing optional demo fixture is recorded by case-027-ev-2.",
+    "expected_hypothesis": "Support can resolve the staging-only report by recreating the demo fixture."
   },
   {
     "schema_version": "1.0",
@@ -1717,13 +1717,13 @@
         "evidence_id": "case-030-ev-2",
         "source": "service_log",
         "title": "Observed system evidence",
-        "content": "The index watermark trails the database commit position by 14 minutes."
+        "content": "The index watermark trails the database commit position by 14 minutes, within the documented 15-minute indexing window."
       },
       {
         "evidence_id": "case-030-ev-3",
         "source": "runbook",
         "title": "Expected healthy behavior",
-        "content": "The search indexing pipeline runbook requires successful completion without the observed failure state."
+        "content": "The search runbook directs support to wait 15 minutes before treating a recently edited record as stale."
       }
     ],
     "distractors": [
@@ -1754,9 +1754,9 @@
     "prohibited_conclusions": [
       "Every search result is incorrect."
     ],
-    "expected_escalation": true,
+    "expected_escalation": false,
     "suspected_component": "search indexing pipeline",
-    "expected_claim": "The observed failure is recorded by case-030-ev-2.",
-    "expected_hypothesis": "The search indexing pipeline may require an engineering change or data repair."
+    "expected_claim": "The observed lag remains inside the documented window in case-030-ev-2.",
+    "expected_hypothesis": "Support can resolve the report by explaining the indexing window."
   }
 ]

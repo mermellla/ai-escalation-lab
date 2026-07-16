@@ -1,4 +1,4 @@
-import type { EvaluationResult, Investigation, SupportCase } from "./types";
+import type { Capabilities, EvaluationResult, Investigation, SupportCase } from "./types";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ??
@@ -17,12 +17,21 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  capabilities: () => request<Capabilities>("/api/capabilities"),
   cases: () => request<SupportCase[]>("/api/cases"),
   evaluations: () => request<EvaluationResult[]>("/api/evaluations"),
-  investigate: (caseId: string, simulateFailure: boolean) =>
+  investigate: (
+    caseId: string,
+    simulateFailure: boolean,
+    mode: "deterministic" | "model",
+  ) =>
     request<Investigation>("/api/investigations", {
       method: "POST",
-      body: JSON.stringify({ case_id: caseId, simulate_failure: simulateFailure }),
+      body: JSON.stringify({
+        case_id: caseId,
+        simulate_failure: simulateFailure,
+        mode,
+      }),
     }),
   approve: (
     investigationId: string,
@@ -36,6 +45,10 @@ export const api = {
     }),
   replay: (investigationId: string) =>
     request<Investigation>(`/api/investigations/${investigationId}/replay`, { method: "POST" }),
+  regenerate: (investigationId: string) =>
+    request<Investigation>(`/api/investigations/${investigationId}/regenerate`, {
+      method: "POST",
+    }),
   publish: (investigationId: string) =>
     request<{ message: string }>(`/api/investigations/${investigationId}/publish`, {
       method: "POST",

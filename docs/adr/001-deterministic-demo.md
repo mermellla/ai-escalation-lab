@@ -10,8 +10,17 @@ A portfolio reviewer should be able to reproduce the system without an API key. 
 
 ## Decision
 
-Use a deterministic evidence engine for seeded cases. Keep artifact schemas and operational adapters model-neutral. Mark whether replay regenerates model output.
+Use a deterministic evidence engine for seeded cases and CI evaluation. Keep it as the public
+default even after adding the optional credential-gated OpenAI adapter. Every artifact records
+whether tool results were executed or replayed and whether model output was newly generated,
+recorded, or regenerated.
+
+The deterministic decision rule escalates medium/high cases only when the fixture contains
+observed system evidence. Low-severity fixtures represent documented support resolutions. The
+evaluation compares this actual typed decision with the expected fixture decision; it never copies
+the expected label into the result.
 
 ## Consequences
 
-The public workflow is reproducible and inexpensive. It demonstrates operational architecture rather than model quality. A live model adapter remains future work and must pass the same evaluation contract.
+The public workflow remains reproducible and inexpensive. Private runs can demonstrate a real
+model without changing the deterministic evaluation contract or granting the model tools.
